@@ -14,6 +14,10 @@ license: mit
 
 # AI Digital Twin
 
+**[Try it live on Hugging Face](https://huggingface.co/spaces/SM4527/ai-digital-twin)**
+
+![The digital twin answering "What is your experience with Oracle EBS and OCI?"](docs/screenshot.png)
+
 A Gradio chat app that answers questions about my career, using my LinkedIn profile (`My_Linkedin_Profile.pdf`) and `summary.txt` as context. Runs `openai/gpt-oss-120b` on Groq. Contact requests and unanswered questions are sent to me via Pushover.
 
 The twin only states facts from the profile and declines to discuss employer internals (rules in `context.py`). For LinkedIn, share the `huggingface.co/spaces/...` URL: its preview card uses `title`, `short_description` and `thumbnail` (`preview.png`) above.
