@@ -8,5 +8,9 @@ dependencies = [
     "pypdf>=6.21.4",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
-    "spaces==0.51.3",
+]
+
+[dependency-groups]
+dev = [
+    "spaces>=0.53.0",
 ]

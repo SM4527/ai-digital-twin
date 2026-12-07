@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -23,6 +23,10 @@ dependencies = [
     { name = "pypdf" },
     { name = "python-dotenv" },
     { name = "requests" },
+]
+
+[package.dev-dependencies]
+dev = [
     { name = "spaces" },
 ]
 
@@ -33,8 +37,10 @@ requires-dist = [
     { name = "pypdf", specifier = ">=6.21.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "requests", specifier = ">=2.34.2" },
-    { name = "spaces", specifier = "==0.51.3" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "spaces", specifier = ">=0.53.0" }]
 
 [[package]]
 name = "annotated-doc"
@@ -1838,19 +1844,17 @@ wheels = [
 
 [[package]]
 name = "spaces"
-version = "0.51.3"
+version = "0.53.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "gradio" },
     { name = "httpx" },
     { name = "packaging" },
     { name = "pydantic" },
-    { name = "requests" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ad/9c/8d72b1736fdb27be10bb3596f0bcbd1a6d0ec66e795d3e7ca56160e76ab7/spaces-0.51.3.tar.gz", hash = "sha256:affe3e60a114f9d2cc8394526460f82acaac4351d5982e8741b36dace736f8ae", size = 88743, upload-time = "2026-08-31T13:19:25.768Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/30/4495a8bfcb57983cea6565bc8ffe56aea85ba124cd428e77ce9f75887adf/spaces-0.53.0.tar.gz", hash = "sha256:ab2b2ef2e680284d726a92f5f177bf1314e960dd06a75b91571129f889aa38b6", size = 94807, upload-time = "2026-11-20T12:17:02.194Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/b3/f6c0dfa766e0fc5ae66466235c13be580e543d8d2d9023f678ba5859adca/spaces-0.51.3-py3-none-any.whl", hash = "sha256:e588ce6b4301c566139d84bafb1c30b555967ce4ee2792be659ee5643f0f7eb1", size = 111776, upload-time = "2026-08-31T13:19:27.829Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/6f/a89f80e78c033b01f10f887f8ea70a8659d2de977e3a82da2a8dd45deb4b/spaces-0.53.0-py3-none-any.whl", hash = "sha256:8c0b91002ba0e1d8cbd4031fcc6b258654d828200282ea451fc108e004ee8ac2", size = 120788, upload-time = "2026-11-20T12:17:03.359Z" },
 ]
 
 [[package]]
