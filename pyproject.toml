@@ -11,6 +11,4 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-    "spaces>=0.53.0",
-]
+dev = []
