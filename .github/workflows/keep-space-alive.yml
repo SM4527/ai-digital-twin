@@ -2,9 +2,9 @@ name: Keep Hugging Face Space Alive
 
 on:
   schedule:
-    # Runs every 12 hours to stay well within Hugging Face's 48-hour sleep window
+    # Every 12 hours, well inside the 48-hour sleep window
     - cron: '0 */12 * * *'
-  workflow_dispatch: # Allows you to trigger it manually from the Actions tab
+  workflow_dispatch: # Manual run from the Actions tab
 
 jobs:
   ping-and-wake:
@@ -14,25 +14,29 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           SPACE_ID: "SM4527/ai-digital-twin"
-          SPACE_URL: "https://hf.space"
+          SPACE_URL: "https://sm4527-ai-digital-twin.hf.space"
         run: |
           pip install -q huggingface_hub requests
-          python -c "
-          import os, requests
+          python - <<'EOF'
+          import os, sys, requests
           from huggingface_hub import HfApi
 
-          api = HfApi(token=os.environ['HF_TOKEN'])
-          space_id = os.environ['SPACE_ID']
-          space_url = os.environ['SPACE_URL']
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          space_id = os.environ["SPACE_ID"]
+          space_url = os.environ["SPACE_URL"]
 
-          runtime = api.get_space_runtime(repo_id=space_id)
-          print(f'Current Space stage: {runtime.stage}')
+          stage = api.get_space_runtime(repo_id=space_id).stage
+          print(f"Current Space stage: {stage}")
 
-          if runtime.stage in ['SLEEPING', 'PAUSED', 'STOPPED']:
-              print('Space is asleep. Triggering restart...')
+          if stage in ("BUILD_ERROR", "RUNTIME_ERROR", "CONFIG_ERROR"):
+              sys.exit(f"Space is in {stage}. Fix the build; a restart won't help.")
+
+          if stage == "PAUSED":
+              print("Space was paused manually. Leaving it alone.")
+          elif stage in ("SLEEPING", "STOPPED"):
+              print("Space is asleep. Triggering restart...")
               api.restart_space(repo_id=space_id)
           else:
-              # Send a direct HTTP GET request to reset the inactivity timer
-              response = requests.get(space_url, timeout=30)
-              print(f'Pinged {space_url} - Status: {response.status_code}')
-          "
+              response = requests.get(space_url, timeout=60)
+              print(f"Pinged {space_url} - Status: {response.status_code}")
+          EOF
