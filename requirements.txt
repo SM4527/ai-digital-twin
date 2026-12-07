@@ -49,7 +49,7 @@ cryptography==50.0.2
     #   pyjwt
 fastapi==0.162.0
     # via gradio
-filelock==4.2.6
+filelock==4.3.0
     # via huggingface-hub
 fsspec==2026.9.0
     # via
