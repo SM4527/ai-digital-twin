@@ -6,6 +6,8 @@ on:
     - cron: '0 */12 * * *'
   workflow_dispatch: # Manual run from the Actions tab
 
+permissions: {}
+
 jobs:
   ping-and-wake:
     runs-on: ubuntu-latest
