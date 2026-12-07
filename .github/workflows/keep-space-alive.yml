@@ -1,0 +1,38 @@
+name: Keep Hugging Face Space Alive
+
+on:
+  schedule:
+    # Runs every 12 hours to stay well within Hugging Face's 48-hour sleep window
+    - cron: '0 */12 * * *'
+  workflow_dispatch: # Allows you to trigger it manually from the Actions tab
+
+jobs:
+  ping-and-wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check status, wake if sleeping, and ping Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          SPACE_ID: "SM4527/ai-digital-twin"
+          SPACE_URL: "https://hf.space"
+        run: |
+          pip install -q huggingface_hub requests
+          python -c "
+          import os, requests
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ['HF_TOKEN'])
+          space_id = os.environ['SPACE_ID']
+          space_url = os.environ['SPACE_URL']
+
+          runtime = api.get_space_runtime(repo_id=space_id)
+          print(f'Current Space stage: {runtime.stage}')
+
+          if runtime.stage in ['SLEEPING', 'PAUSED', 'STOPPED']:
+              print('Space is asleep. Triggering restart...')
+              api.restart_space(repo_id=space_id)
+          else:
+              # Send a direct HTTP GET request to reset the inactivity timer
+              response = requests.get(space_url, timeout=30)
+              print(f'Pinged {space_url} - Status: {response.status_code}')
+          "
